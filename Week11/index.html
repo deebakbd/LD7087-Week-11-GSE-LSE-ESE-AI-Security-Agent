@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LD7087 - Physical Security & DRP Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>LD7087: Information Governance & Cyber Security</h1>
+    <p>Real-Time Exercise Simulator — ISO/IEC 27002:2022 Controls & DRP</p>
+    <div class="scoreboard">
+      <span>Score: <strong id="score">0</strong> / <strong id="total">0</strong></span>
+      <button id="reset-btn" class="secondary-btn">Reset Session</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="scenarios">1. Live Incident Scenarios</button>
+    <button class="tab-btn" data-tab="disposal">2. Asset Disposal Simulator</button>
+    <button class="tab-btn" data-tab="flashcards">3. Control Flashcards</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: SCENARIOS -->
+    <section id="scenarios" class="tab-content active">
+      <div class="card">
+        <span class="badge" id="scenario-control">Control 7.3</span>
+        <h2 id="scenario-title">Loading scenario...</h2>
+        <p id="scenario-desc"></p>
+        <div id="scenario-options" class="options-grid"></div>
+        <div id="scenario-feedback" class="feedback hidden"></div>
+        <button id="next-scenario-btn" class="primary-btn hidden">Next Scenario →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: DISPOSAL DECISION ENGINE -->
+    <section id="disposal" class="tab-content">
+      <div class="card">
+        <h2>Secure Disposal & Reuse Decision Engine (Control 7.14)</h2>
+        <p>Configure the asset state below to determine the required ISO 27002 action in real time:</p>
+        
+        <div class="form-group">
+          <label for="asset-lifecycle">1. Asset Lifecycle Status:</label>
+          <select id="asset-lifecycle">
+            <option value="reuse">Remaining in organization (Reallocation / Reuse)</option>
+            <option value="eol">Reached End of Life (Leaving organization / Decommissioned)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="asset-encryption">2. Data Encryption Status:</label>
+          <select id="asset-encryption">
+            <option value="unencrypted">Unencrypted / Standard Storage</option>
+            <option value="encrypted">Strong Full-Disk Encryption Enabled</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="asset-medium">3. Storage Medium Type:</label>
+          <select id="asset-medium">
+            <option value="digital">Laptop HDD / SSD / USB Drive</option>
+            <option value="paper">Confidential Paper Documents</option>
+          </select>
+        </div>
+
+        <div id="disposal-result" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <section id="flashcards" class="tab-content">
+      <div class="card flashcard-container">
+        <p class="hint">Click the card to flip between Slide Concept and Key Requirement</p>
+        <div id="flashcard" class="flashcard">
+          <div class="flashcard-inner" id="flashcard-inner">
+            <div class="flashcard-front" id="fc-front"></div>
+            <div class="flashcard-back" id="fc-back"></div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button id="prev-fc" class="secondary-btn">← Previous</button>
+          <span id="fc-counter">1 / 6</span>
+          <button id="next-fc" class="secondary-btn">Next →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
